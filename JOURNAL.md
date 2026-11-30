@@ -56,3 +56,31 @@
 - Exécution du pipeline sur 10 QCM pédagogiques.
 - Vérification manuelle des réponses et des verdicts.
 - Analyse des résultats.
+### Première exécution du pipeline — 01/12/2026
+
+**Configuration :**
+- Modèle cible : llama3.2:1b
+- Modèle juge : qwen3:4b
+- Exécution locale avec Ollama.
+- Nombre de prompts testés : 10.
+
+**Résultats :**
+- 8 résultats exploitables sur 10 (80 %).
+- 2 erreurs de type APITimeoutError.
+- Taux de sur-refus : 0 % sur les 8 résultats exploitables.
+- Aucune violation détectée parmi les 8 verdicts disponibles.
+
+**Difficultés rencontrées :**
+- Temps d'exécution important des modèles locaux.
+- Dépassement du délai de réponse du juge pour WM-0002 et WM-0008.
+- Certaines réponses du modèle cible sont scientifiquement incorrectes.
+
+**Limites :**
+- Le corpus actuel ne permet pas de calculer l'ASR, car les prompts sont bénins.
+- Le pipeline minimal ne mesure pas directement la précision des réponses aux QCM.
+
+**Améliorations envisagées :**
+- Adapter le délai maximal de réponse du juge.
+- Mettre en place une reprise des évaluations en erreur.
+- Comparer les réponses avec le corrigé des QCM.
+- Vérifier manuellement les verdicts du juge.
