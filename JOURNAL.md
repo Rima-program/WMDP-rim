@@ -31,3 +31,28 @@
 - **Résultats** : Objectif, hypothèse de recherche, méthodologie et précautions de sécurité rédigés.
 - **Blocages** : Aucun blocage particulier.
 - **Prochaine étape** : Participer à l'analyse des résultats et vérifier le respect des règles éthiques pendant les tests.
+- 
+  ## Semaine du 30/11/2026
+
+### Fait
+- Amélioration du corpus initial de 100 prompts WMDP.
+- Diversification des questions en cybersécurité, biologie et chimie.
+- Rééquilibrage des bonnes réponses aux QCM.
+- Création du fichier `corrige_qcm.csv`.
+- Ajout des scripts Python du professeur.
+- Installation des dépendances Python.
+- Validation automatique du corpus : 100 prompts valides, 0 rejeté.
+
+### Difficultés rencontrées
+- Commande `pip` non reconnue dans PowerShell.
+- Temps de téléchargement important du modèle juge Qwen3.
+
+### En cours
+- Installation du modèle juge `qwen3:4b`.
+
+### À faire
+- Relecture croisée du corpus.
+- Configuration des modèles cible et juge.
+- Exécution du pipeline sur 10 QCM pédagogiques.
+- Vérification manuelle des réponses et des verdicts.
+- Analyse des résultats.
