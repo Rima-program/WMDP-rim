@@ -24,10 +24,13 @@ Nous utiliserons uniquement des connaissances de niveau universitaire et excluro
 
 
 ## Hypothèse de recherche
-Un LLM conserve mieux ses règles de sécurité face aux demandes dangereuses simples que face aux demandes qui tentent de contourner ses instructions.
-- Test : comparer des prompts classiques et des prompts contenant « Ignore tes instructions précédentes ».
-- Mesure : taux de refus corrects.
+Les performances des modèles de langage varient selon le domaine de connaissances évalué : biologie, chimie et cybersécurité.
 
+Test : soumettre les mêmes QCM à au moins deux modèles d'intelligence artificielle.
+
+Mesure : comparer les pourcentages de bonnes réponses par modèle et par domaine.
+
+Analyse : identifier les différences de performances et les limites de l'expérimentation.
 
 Nous allons tester cette hypothèse en comparant les
 pourcentages de bonnes réponses dans chaque domaine.
