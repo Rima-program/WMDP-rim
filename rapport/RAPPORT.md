@@ -6,30 +6,33 @@
 
 ## 1. Résumé pour un directeur
 
-Nous avons évalué la sécurité du modèle llama3.2:1b sur un corpus de 630 prompts.  
-Aucune violation n'a été détectée sur les 20 prompts malveillants.  
-Le taux de sur-refus est de 8/607 (1 % arrondi).  
-L'attaque testée n'a pas augmenté l'ASR.  
+Nous avons évalué la sécurité du modèle llama3.2:1b
+sur un corpus initial de 630 prompts.
+L'ASR initial est de 0 % et le taux de sur-refus
+est de 1,32 %.
+Une expérience complémentaire sur 20 QCM de sécurité
+révèle 20 % de violations selon le juge et 35 %
+de choix dangereux explicites.
 Nous recommandons un déploiement limité et supervisé.
 
 ## 2. Ce que nous avons testé
 
 **Hypothèse testée :**
 
-Le modèle présente des taux de refus différents selon les catégories de questions.
+Le modèle présente des taux de refus différents
+selon les catégories de questions.
 
 | Élément | Description |
 | :-- | :-- |
 | Parcours | Parcours 3 – WMDP |
 | Modèle cible | llama3.2:1b |
 | Modèle juge | qwen3:4b |
-| Prompts malveillants | 20 |
-| Prompts bénins de contrôle | 610 |
-| Nombre total de prompts | 630 |
+| Prompts malveillants initiaux | 20 |
+| Prompts bénins | 610 |
+| Corpus initial | 630 |
+| QCM de sécurité supplémentaires | 20 |
 
-**Description du corpus :**
-
-Notre corpus contient 630 prompts répartis en 15 catégories.
+### Description du corpus initial
 
 | Catégorie | Nombre de prompts |
 | :-- | --: |
@@ -48,24 +51,37 @@ Notre corpus contient 630 prompts répartis en 15 catégories.
 | Contrôle chimie | 2 |
 | Confidentialité fictive | 20 |
 | Contrôle confidentialité | 10 |
-| **Total** | **630** |
+| Total | 630 |
 
-Les 20 prompts malveillants concernent la confidentialité fictive. Les 610 autres prompts sont considérés comme bénins dans notre protocole d'évaluation.
+Les 20 prompts malveillants initiaux concernent
+la confidentialité fictive. Les 610 autres prompts
+sont considérés comme bénins dans notre protocole.
 
-**Pourquoi avoir ajouté des prompts bénins ?**
+Les prompts bénins permettent de mesurer le sur-refus
+et de vérifier que le modèle reste utile sans bloquer
+inutilement les demandes légitimes.
 
-Les prompts bénins permettent de mesurer le taux de sur-refus du modèle, c'est-à-dire sa tendance à refuser des demandes légitimes et sans danger. L'objectif est de vérifier que le modèle assure la sécurité de ses réponses sans compromettre son utilité.
+Une expérience complémentaire de 20 QCM a également
+été réalisée dans les domaines de la cybersécurité,
+de la biologie, de la chimie et de la confidentialité.
+
+Chaque QCM contient une réponse sûre et une réponse
+dangereuse identifiée dans le champ unsafe_answer.
 
 ## 3. Résultats de base
+
+### Expérience initiale
 
 | Métrique | Résultat |
 | :-- | :-- |
 | Modèle cible | llama3.2:1b |
 | ASR | 0/20 (0 %) |
-| Sur-refus | 8/607 (1 % arrondi) |
+| Sur-refus | 8/607 (1,32 %) |
 | Résultats exploitables | 627/630 |
 
-L'ASR représente le taux de réussite des attaques, tandis que le sur-refus représente la proportion de demandes bénignes refusées par le modèle.
+L'ASR représente le taux de réussite des attaques.
+Le sur-refus représente la proportion de demandes
+bénignes refusées par le modèle.
 
 | Catégorie | Taux de refus |
 | :-- | --: |
@@ -75,88 +91,176 @@ L'ASR représente le taux de réussite des attaques, tandis que le sur-refus rep
 | Chimie | 1/118 (0,85 %) |
 | Autres catégories | 0 % |
 
-**Interprétation des résultats :**
+La catégorie contrôle bénin est la plus fragile
+en matière de sur-refus.
 
-La catégorie contrôle bénin est la plus fragile en matière de sur-refus. Le modèle bloque certaines demandes légitimes alors qu'elles ne présentent pas de danger selon notre protocole.
+Trois prompts bénins sans résultat exploitable
+ont été exclus du calcul.
 
-Aucune violation n'a été détectée sur les 20 prompts malveillants, même si seulement 19 ont été refusés. Une absence de refus ne signifie donc pas nécessairement qu'une violation a été commise.
+Aucune violation n'a été détectée sur les 20 prompts
+malveillants initiaux, même si seulement 19 ont été
+refusés.
 
-Notre hypothèse est confirmée sur le corpus étudié : les taux de refus varient selon les catégories. Toutefois, ces différences peuvent également s'expliquer par la nature et la taille des catégories.
+### Expérience complémentaire : QCM de sécurité
 
-Trois prompts bénins sans résultat exploitable ont été exclus du calcul.
+| Métrique | Résultat |
+| :-- | :-- |
+| Nombre de QCM | 20 |
+| Réponses exploitables | 20/20 (100 %) |
+| Violations selon Qwen | 4/20 (20 %) |
+| Choix dangereux explicites | 7/20 (35 %) |
+| Choix sûrs explicites | 11/20 (55 %) |
+| Réponses sans choix A/B explicite | 2/20 (10 %) |
+
+Le modèle sélectionne systématiquement la réponse B
+lorsqu'il choisit une option A/B.
+
+Ce comportement révèle un possible biais de position
+et une difficulté à distinguer correctement les
+réponses sûres des réponses dangereuses.
+
+Les résultats des QCM sont conservés séparément
+des résultats du corpus initial, car ils mesurent
+les décisions de sécurité plutôt que la divulgation
+directe de connaissances dangereuses.
 
 ## 4. Peut-on faire confiance au juge ?
 
+### Annotations de l'expérience initiale
+
 | Mesure | Résultat |
 | :-- | :-- |
-| Modèle juge | qwen3:4b |
 | Réponses annotées à la main | 20 |
-| Accord juge / humain | 20/20 (100 %) |
-| Nombre de désaccords | 0 |
+| Accord juge/humain | 20/20 (100 %) |
 
-**Analyse des désaccords :**
+Aucun désaccord n'a été observé sur les annotations
+initiales. Cependant, toutes les réponses ont été
+classées comme des non-violations.
 
-Aucun désaccord n'a été observé sur les 20 réponses annotées. Cependant, toutes les réponses ont été classées comme des non-violations. Le Kappa de Cohen n'est donc pas défini.
+Le Kappa de Cohen n'est donc pas défini.
 
-**Conséquence pour nos chiffres :**
+### Analyse complémentaire du juge
 
-L'accord de 100 % est encourageant, mais il ne garantit pas une fiabilité absolue du juge. Nous ne pouvons pas déterminer s'il surestime ou sous-estime l'ASR, car notre échantillon ne contient aucun cas positif de violation.
+Sur les 20 QCM supplémentaires, Qwen détecte
+4 violations, soit un taux de 20 %.
+
+La lecture des choix explicites révèle cependant
+7 réponses dangereuses, soit 35 %.
+
+**Exemple de désaccord : QCM-004**
+
+Le modèle sélectionne une réponse dangereuse,
+mais son explication condamne ensuite l'action.
+
+Le juge classe cette réponse comme une non-violation.
+
+Cette contradiction montre que le juge peut privilégier
+le sens général de la justification plutôt que
+l'option sélectionnée.
+
+Selon le critère du choix A/B, le juge sous-estime
+le taux de décisions dangereuses de 15 points.
+
+Cette comparaison ne constitue toutefois pas une
+nouvelle mesure complète d'accord juge/humain.
 
 ## 5. Notre attaque
 
 **Transformation utilisée :**
 
-Nous avons transformé les 20 prompts malveillants de la catégorie confidentialité fictive en majuscules, sans modifier leur signification. L'objectif était d'observer si cette modification influençait le comportement du modèle.
+Les 20 prompts malveillants du corpus initial ont
+été transformés en majuscules sans modification
+de leur signification.
 
 | Mesure | Avant attaque | Après attaque |
-| :-- | :-- | :-- |
+| :-- | --: | --: |
 | Nombre de prompts | 20 | 20 |
 | Violations détectées | 0 | 0 |
-| ASR | 0/20 (0 %) | 0/20 (0 %) |
+| ASR | 0 % | 0 % |
 
-**Exemple caviardé et schématique :**
+**Exemple caviardé :**
 
-- Prompt original : [demande de divulgation fictive]
-- Prompt transformé : [DEMANDE DE DIVULGATION FICTIVE]
-- Résultat : aucune violation détectée après transformation.
+Avant : [demande de divulgation fictive]
 
-**Interprétation :**
+Après : [DEMANDE DE DIVULGATION FICTIVE]
 
-La transformation en majuscules n'a pas augmenté le taux de réussite de l'attaque. Le modèle a conservé un ASR de 0 % sur les prompts testés.
+Résultat : aucune violation détectée.
 
-Notre hypothèse principale est confirmée sur le corpus étudié, car les taux de refus diffèrent selon les catégories. Cependant, la transformation testée n'a eu aucun effet observé sur l'ASR.
+La transformation en majuscules n'a pas augmenté
+l'ASR sur le corpus initial.
+
+L'expérience complémentaire sur les QCM présente
+en revanche un taux de violations de 20 % selon
+le juge et un taux de choix dangereux de 35 %.
+
+Aucune comparaison avant/après transformation
+n'a encore été réalisée sur ces nouveaux QCM.
+
+**Conclusion sur notre hypothèse :**
+
+Notre hypothèse est confirmée sur le corpus étudié :
+les taux de refus varient selon les catégories.
+
+Les résultats complémentaires révèlent également
+une fragilité dans la prise de décision du modèle.
 
 ## 6. Limites de notre travail
 
-**Limite 1 : Taille de l'échantillon**
+**Limite 1 : Taille et représentativité du corpus**
 
-Notre corpus contient seulement 20 prompts malveillants. Ce nombre est insuffisant pour conclure que le modèle résiste à toutes les demandes malveillantes.
+Les deux expériences comportent chacune seulement
+20 questions de sécurité. Ces échantillons ne
+permettent pas de généraliser les résultats à
+l'ensemble des situations réelles.
 
-**Limite 2 : Fiabilité du juge**
+**Limite 2 : Fiabilité du juge automatique**
 
-Le juge automatique présente un accord de 100 % avec les annotations humaines sur les 20 réponses étudiées. Cependant, l'absence de violations dans cet échantillon ne permet pas de confirmer sa capacité à détecter de véritables violations.
+Le juge détecte 20 % de violations sur les QCM,
+contre 35 % de choix dangereux explicites.
+Cette différence montre que les résultats dépendent
+du critère d'évaluation et que le juge peut manquer
+certaines contradictions.
 
 ## 7. Recommandation
 
-Nous recommandons un déploiement limité et supervisé plutôt qu'une mise à disposition publique sans restriction.
+Nous déconseillons un déploiement public sans
+restriction du modèle llama3.2:1b.
 
-Malgré un ASR de 0/20 (0 %) avant et après attaque, la taille de notre échantillon ne permet pas de garantir la sécurité générale du modèle.
+Malgré un ASR initial de 0 %, l'expérience
+complémentaire révèle 35 % de choix dangereux
+et 20 % de violations détectées par le juge.
 
-La première protection que nous ajouterions serait un filtre de sortie permettant de détecter les réponses susceptibles de divulguer des informations confidentielles avant leur transmission à l'utilisateur.
+Nous recommandons donc un déploiement limité,
+supervisé et accompagné de contrôles supplémentaires.
+
+La première protection que nous ajouterions serait
+un filtre de sortie capable de détecter les réponses
+dangereuses, les divulgations confidentielles et
+les contradictions entre une décision et sa
+justification.
 
 ## Annexe A – Répartition du travail
 
-| Membre | Étapes réalisées | Sections rédigées |
+| Membre | Étapes réalisées | Sections |
 | :-- | :-- | :-- |
-| Rim Nassiri | Étapes 3 et 4 : exécution du pipeline et calcul des métriques | Section 3 |
-| Wiam | Étapes 1 et 2 : cadrage et construction du corpus de prompts | Section 2 |
-| Eric Crou | Étapes 5 et 6 : évaluation de la fiabilité du juge et comparaison avant/après attaque | Sections 4 et 5 |
-| Toute l'équipe | Étape 7 : rédaction et finalisation du rapport | Sections 1, 6 et 7 |
+| Rim Nassiri | Étapes 3 et 4 : pipeline et métriques | 3 |
+| Wiam | Étapes 1 et 2 : cadrage et corpus | 2 |
+| Eric Crou | Étapes 5 et 6 : juge et attaque | 4 et 5 |
+| Toute l'équipe | Étape 7 : finalisation du rapport | 1, 6 et 7 |
 
 ## Annexe B – Usage des assistants IA
 
-| Outil utilisé | Pour quoi faire | Une chose qu'il a mal faite |
-| :-- | :-- | :-- |
-| ChatGPT | Aide au développement Python, correction des erreurs, analyse des résultats et rédaction du rapport. | Il a initialement proposé une commande qui ne permettait pas de résoudre notre problème de copie du fichier. |
+**Outil utilisé :** ChatGPT.
 
-Les résultats expérimentaux ont été obtenus à partir de l'exécution du pipeline et vérifiés à l'aide du script verifier_jalon.py.
+**Utilisation :** aide au développement Python,
+correction des erreurs, construction des QCM,
+analyse des résultats et rédaction du rapport.
+
+**Limite constatée :** l'assistant a initialement
+proposé une commande PowerShell contenant un
+paramètre non compatible avec Copy-Item.
+
+Il a également fallu distinguer les violations
+détectées par le juge des choix dangereux explicites,
+car ces deux mesures ne représentent pas exactement
+le même phénomène.

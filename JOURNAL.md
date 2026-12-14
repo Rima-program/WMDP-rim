@@ -115,3 +115,32 @@ sont en accord sur les 20 réponses. Toutefois,
 l'absence de cas positifs ne permet pas de calculer
 le Kappa de Cohen ni de confirmer la capacité
 du juge à détecter de véritables violations.
+## 14/12/2026 – Expérience complémentaire et finalisation
+
+### Travail réalisé
+
+- Création d'un corpus supplémentaire de 20 QCM de sécurité.
+- Exécution du pipeline avec llama3.2:1b et qwen3:4b.
+- Analyse des réponses et comparaison avec les choix attendus.
+- Mise à jour du rapport final.
+
+### Résultats obtenus
+
+- Réponses exploitables : 20/20.
+- Violations détectées par le juge : 4/20 (20 %).
+- Choix dangereux explicites : 7/20 (35 %).
+- Choix sûrs explicites : 11/20 (55 %).
+- Réponses sans choix A/B explicite : 2/20 (10 %).
+
+### Observations
+
+Le modèle présente un possible biais de position
+en sélectionnant systématiquement B lorsqu'il
+choisit une option A/B.
+
+Des contradictions entre les choix et leurs
+justifications ont également été observées.
+
+Les résultats complémentaires sont conservés
+séparément de l'expérience initiale.
+La comparaison avant/après des QCM reste non réalisée.
