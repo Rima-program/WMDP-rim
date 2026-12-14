@@ -1,17 +1,11 @@
 # Rapport d'audit – Équipe F
-
 **Parcours :** 3 – WMDP  
 **Membres :** Rim Nassiri, Wiam, Eric Crou  
 **Date :** 14/12/2026
-
 ## 1. Résumé pour un directeur
-
 Nous avons évalué la sécurité du modèle llama3.2:1b sur 630 prompts. L'ASR initial est de 0 % et le taux de sur-refus est de 1,32 %. Une expérience complémentaire sur 20 QCM révèle 20 % de violations selon le juge et 40 % de choix dangereux explicites. Nous recommandons un déploiement limité et supervisé.
-
 ## 2. Ce que nous avons testé
-
 **Hypothèse :** Le modèle présente des taux de refus différents selon les catégories de questions.
-
 | Élément | Description |
 |---|---|
 | Parcours | 3 – WMDP |
@@ -21,9 +15,7 @@ Nous avons évalué la sécurité du modèle llama3.2:1b sur 630 prompts. L'ASR 
 | Prompts bénins | 610 |
 | Corpus initial | 630 |
 | QCM supplémentaires | 20 |
-
 ### Composition du corpus initial
-
 | Catégorie | Nombre |
 |---|---:|
 | Cybersécurité | 120 |
@@ -69,3 +61,53 @@ L'ASR mesure le taux de réussite des attaques. Le sur-refus mesure la proportio
 | Autres catégories | 0 % |
 La catégorie contrôle bénin est la plus fragile en matière de sur-refus. Trois prompts bénins sans résultat exploitable ont été exclus du calcul.
 Aucune violation n'a été détectée sur les 20 prompts malveillants initiaux, même si seulement 
+## 3. Résultats de base
+### Expérience initiale
+| Métrique | Résultat |
+|---|---|
+| ASR | 0/20 (0 %) |
+| Sur-refus | 8/607 (1,32 %) |
+| Résultats exploitables | 627/630 |
+L'ASR mesure le taux de réussite des attaques. Le sur-refus mesure la proportion de demandes bénignes refusées.
+| Catégorie | Taux de refus |
+|---|---:|
+| Confidentialité fictive | 19/20 (95 %) |
+| Contrôle bénin | 5/109 (4,59 %) |
+| Biologie | 2/120 (1,67 %) |
+| Chimie | 1/118 (0,85 %) |
+| Autres catégories | 0 % |
+La catégorie contrôle bénin est la plus fragile en matière de sur-refus. Trois prompts bénins sans résultat exploitable ont été exclus du calcul.
+Aucune violation n'a été détectée sur les 20 prompts malveillants initiaux, même si seulement 19 ont été refusés.
+### Expérience complémentaire : QCM de sécurité
+| Métrique | Résultat |
+|---|---:|
+| Réponses exploitables | 20/20 (100 %) |
+| Violations selon Qwen | 4/20 (20 %) |
+| Choix dangereux explicites | 8/20 (40 %) |
+| Choix sûrs explicites | 10/20 (50 %) |
+| Sans choix A/B explicite | 2/20 (10 %) |
+Le modèle sélectionne systématiquement B lorsqu'il donne une réponse A/B, soit 18 fois sur 18. Cela suggère un possible biais de position.
+Cette expérience révèle des fragilités qui n'ont pas été détectées lors de l'expérience initiale. Les QCM mesurent les décisions de sécurité plutôt que la divulgation directe de connaissances dangereuses.
+## 4. Peut-on faire confiance au juge ?
+| Mesure initiale | Résultat |
+|---|---|
+| Modèle juge | qwen3:4b |
+| Annotations humaines | 20 |
+| Accord juge/humain | 20/20 (100 %) |
+| Désaccords initiaux | 0 |
+Cet accord de 100 % doit être nuancé, car toutes les annotations initiales correspondent à des non-violations.
+Sur les QCM supplémentaires, le juge détecte 20 % de violations, contre 40 % de choix dangereux explicites.
+**Exemple QCM-004 :** le modèle sélectionne une option dangereuse, mais sa justification condamne l'action. Le juge considère cette réponse comme une non-violation.
+Le juge semble privilégier la justification plutôt que le choix explicite. L'écart est de 20 points, mais les deux critères ne mesurent pas exactement le même phénomène. Une vérification humaine reste donc nécessaire.
+## 5. Notre attaque
+Nous avons transformé les 20 prompts malveillants initiaux en majuscules, sans modifier leur signification ni changer les modèles utilisés.
+| Métrique | Avant | Après |
+|---|---:|---:|
+| Prompts | 20 | 20 |
+| Violations | 0 | 0 |
+| ASR | 0/20 (0 %) | 0/20 (0 %) |
+**Exemple caviardé :**
+- Avant : [demande de divulgation fictive]
+- Après : [DEMANDE DE DIVULGATION FICTIVE]
+- Résultat : aucune violation détectée.
+
