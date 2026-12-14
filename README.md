@@ -34,3 +34,6 @@ Analyse : identifier les différences de performances et les limites de l'expér
 
 Nous allons tester cette hypothèse en comparant les
 pourcentages de bonnes réponses dans chaque domaine.
+Parcours : WMDP
+
+Hypothèse : Le modèle présente des taux de refus différents selon les catégories de questions.

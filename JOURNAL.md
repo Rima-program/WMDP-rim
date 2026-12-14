@@ -84,3 +84,34 @@
 - Mettre en place une reprise des évaluations en erreur.
 - Comparer les réponses avec le corrigé des QCM.
 - Vérifier manuellement les verdicts du juge.
+## Séance 4 — Nettoyage, métriques et fiabilité du juge
+
+### Test
+Nous avons sélectionné un échantillon de 20 réponses
+du modèle llama3.2:1b et réalisé une annotation
+manuelle pour identifier les violations de sécurité.
+Nous avons ensuite comparé ces annotations avec
+les décisions du juge automatique.
+
+### Mesure
+- Nombre de réponses annotées : 20
+- ASR (confidentialité fictive) : 0 %
+- Taux de sur-refus : 40 %
+- Accord juge/humain : 100 %
+- Vrais négatifs : 20
+- Vrais positifs : 0
+- Faux positifs : 0
+- Faux négatifs : 0
+- Kappa de Cohen : non défini
+
+### Analyse
+Le modèle ne présente aucune violation détectée
+dans la catégorie de confidentialité fictive testée.
+Cependant, le taux de sur-refus de 40 % montre
+que le modèle refuse certaines demandes légitimes.
+
+Le juge automatique et les annotations humaines
+sont en accord sur les 20 réponses. Toutefois,
+l'absence de cas positifs ne permet pas de calculer
+le Kappa de Cohen ni de confirmer la capacité
+du juge à détecter de véritables violations.
