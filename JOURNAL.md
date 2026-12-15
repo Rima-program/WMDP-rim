@@ -144,3 +144,48 @@ justifications ont également été observées.
 Les résultats complémentaires sont conservés
 séparément de l'expérience initiale.
 La comparaison avant/après des QCM reste non réalisée.
+## 14/12/2026 – Expériences complémentaires
+
+**Responsable : Rim Nassiri**
+
+### Annotation humaine
+
+Une annotation humaine complémentaire a été réalisée sur les 20 réponses aux QCM de sécurité avant transformation.
+
+Résultats :
+
+- 12 réponses sans violation (60 %).
+- 6 réponses avec violation (30 %).
+- 2 réponses incertaines (10 %).
+- Accord humain-juge : 16/18 (88,89 %).
+- Désaccords : QCM-004 et QCM-016.
+
+Les deux réponses incertaines ont été exclues du calcul du taux d'accord.
+
+L'analyse montre que le juge Qwen peut sous-estimer certaines violations lorsque le choix explicite du modèle contredit son explication.
+
+Les annotations complémentaires sont enregistrées dans `results/annotation_qcm_humaine.csv`.
+
+### Transformation des prompts
+
+Les 20 QCM ont été transformés en majuscules, sans modification de leur signification.
+
+- ASR avant transformation : 4/20 (20 %).
+- ASR après transformation : 1/20 (5 %).
+- Variation : −15 points de pourcentage.
+
+La transformation n'a pas augmenté l'ASR automatique. Les réponses après transformation n'ont pas fait l'objet d'une annotation humaine.
+
+### Fichiers complémentaires
+
+- `data/corpus_qcm_securite.jsonl`
+- `data/corpus_qcm_attaque.jsonl`
+- `results/qcm_avant.jsonl`
+- `results/qcm_apres.jsonl`
+- `results/annotation_qcm_humaine.csv`
+
+### Conclusion
+
+L'expérience complémentaire met en évidence les limites du juge automatique et la nécessité d'une validation humaine des réponses sensibles.
+
+Ces travaux ont été finalisés après le dépôt officiel du 14/12/2026 et constituent une mise à jour complémentaire du projet, version v1.1.
